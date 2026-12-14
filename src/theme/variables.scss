@@ -1,9 +1,19 @@
-// For information on how to create your own theme, please refer to:
-// https://ionicframework.com/docs/theming/
+/*
+   COLORES GENERALES - ORIGEN
+*/
 
 :root {
-
-  // VERDE PRINCIPAL DE ORIGEN
+  color-scheme: light;
+  --color-borde-campo: #78827b;
+  --color-control: #f0f3ee;
+  --color-control-hover: #e1e9df;
+  --color-error: #b13d3d;
+  --ion-background-color: #f7f8f5;
+  --ion-background-color-rgb: 247, 248, 245;
+  --ion-text-color: #222725;
+  --ion-text-color-rgb: 34, 39, 37;
+  --ion-card-background: #ffffff;
+  // COLOR PRINCIPAL DE IONIC
   --ion-color-primary: #386847;
   --ion-color-primary-rgb: 56, 104, 71;
   --ion-color-primary-contrast: #ffffff;
@@ -11,29 +21,67 @@
   --ion-color-primary-shade: #315b3e;
   --ion-color-primary-tint: #4c7759;
 
-  // COLORES GENERALES
+  // MODO CLARO
   --color-fondo: #f7f8f5;
   --color-superficie: #ffffff;
   --color-texto: #222725;
-  --color-texto-secundario: #68716b;
+  --color-texto-secundario: #5e6861;
   --color-borde: #e4e8e2;
+  --color-cabecera: #ffffff;
+  --color-campo: #ffffff;
+  --color-acento: #386847;
 
   // ESTILOS GENERALES
   --radio-tarjeta: 14px;
 }
 
-/* :root {
-
-  // Fondo principal: crema 
-  --ion-background-color: #f8f4ec;
-  --ion-background-color-rgb: 248, 244, 236;
-
-  // Color del texto 
-  --ion-text-color: #26362d;
-  --ion-text-color-rgb: 38, 54, 45;
-
-  // Fondo de las tarjetas 
-  --ion-card-background: #ffffff;
-
-}
+/*
+   MODO OSCURO - ORIGEN
 */
+
+:root.ion-palette-dark {
+  color-scheme: dark;
+  --color-borde-campo: #87958d;
+  --color-control: #303b34;
+  --color-control-hover: #354139;
+  --color-error: #ffaaaa;
+
+  // Contraste para botones sólidos y para enlaces/botones transparentes.
+  --ion-color-primary: #87b59a;
+  --ion-color-primary-rgb: 135, 181, 154;
+  --ion-color-primary-contrast: #181b1e;
+  --ion-color-primary-contrast-rgb: 24, 27, 30;
+  --ion-color-primary-shade: #779f88;
+  --ion-color-primary-tint: #93bca4;
+  --ion-background-color-rgb: 24, 27, 30;
+  --ion-text-color-rgb: 242, 244, 243;
+  // Fondo general de la página
+  --color-fondo: #181b1e;
+
+  // Fondo de tarjetas
+  --color-superficie: #24282c;
+
+  // Fondo de la cabecera
+  --color-cabecera: #202428;
+
+  // Campos de formularios
+  --color-campo: #2d3236;
+
+  // Texto principal
+  --color-texto: #f2f4f3;
+
+  // Texto secundario
+  --color-texto-secundario: #a9b1ad;
+
+  // Bordes
+  --color-borde: #383e42;
+
+  // Verde de acento más claro
+  --color-acento: #87b59a;
+
+  // Variables de Ionic
+  --ion-background-color: #181b1e;
+  --ion-text-color: #f2f4f3;
+
+  --ion-card-background: #24282c;
+}

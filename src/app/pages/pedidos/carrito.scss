@@ -1,0 +1,165 @@
+// =====================================
+// CARRITO
+// =====================================
+
+.contenedor-carrito {
+  position: sticky;
+  top: 20px;
+}
+
+.tarjeta-carrito {
+  --background: var(--color-superficie);
+  --color: var(--color-texto);
+  color: var(--color-texto);
+  margin: 0;
+
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: 14px;
+
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.tarjeta-carrito ion-card-content {
+  padding: 24px;
+}
+
+.tarjeta-carrito h2 {
+  font-size: 24px;
+  font-weight: 700;
+
+  margin: 0 0 24px;
+}
+
+.carrito-vacio {
+  padding: 25px 10px;
+  text-align: center;
+
+  color: var(--color-texto-secundario);
+}
+
+.resumen-pedido {
+  border-top: 1px solid var(--color-borde);
+  padding-top: 20px;
+}
+
+.fila-precio {
+  display: flex;
+  justify-content: space-between;
+
+  margin-bottom: 15px;
+  color: var(--color-texto-secundario);
+}
+
+.fila-precio.total {
+  border-top: 1px solid var(--color-borde);
+  padding-top: 18px;
+
+  color: var(--color-texto);
+  font-size: 19px;
+}
+
+.tarjeta-carrito ion-button {
+  margin-top: 18px;
+  --border-radius: 9px;
+
+  min-height: 48px;
+}
+
+@media (max-width: 991px) {
+
+  .contenedor-carrito {
+    position: static;
+    margin-top: 25px;
+  }
+
+}
+
+/* =====================================
+   PRODUCTOS DEL CARRITO
+===================================== */
+
+.titulo-carrito {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.titulo-carrito span {
+  background: var(--color-control);
+  color: var(--color-acento);
+
+  padding: 5px 10px;
+  border-radius: 20px;
+
+  font-weight: 700;
+}
+
+.producto-carrito {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.producto-datos strong {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.producto-datos p {
+  color: var(--color-texto-secundario);
+  font-size: 12px;
+  margin: 4px 0 8px;
+
+  overflow-wrap: anywhere;
+}
+
+.producto-datos span {
+  display: block;
+  font-weight: 700;
+  color: var(--color-acento);
+}
+
+.acciones-carrito {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.boton-eliminar {
+  border: 0;
+  background: transparent;
+
+  color: var(--color-error);
+  cursor: pointer;
+
+  font-size: 13px;
+}
+
+.boton-eliminar:hover {
+  text-decoration: underline;
+}
+
+/* El carrito no debe crecer más que la pantalla */
+.contenedor-carrito {
+  position: sticky;
+  top: 16px;
+}
+
+.tarjeta-carrito {
+  max-height: calc(100vh - 110px);
+  overflow-y: auto;
+}
+
+@media (max-width: 991px) {
+  .contenedor-carrito {
+    position: static;
+  }
+
+  .tarjeta-carrito {
+    max-height: none;
+  }
+}

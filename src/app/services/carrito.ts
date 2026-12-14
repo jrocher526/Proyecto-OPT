@@ -19,6 +19,8 @@ export class CarritoService {
   // Productos añadidos al carrito
   private productos: ProductoCarrito[] = [];
 
+  vaciar(): void { this.productos = []; }
+
   // Devuelve los productos actuales
   getProductos(): ProductoCarrito[] {
     return this.productos;
@@ -92,6 +94,16 @@ export class CarritoService {
     }
 
     this.productos.splice(indice, 1);
+  }
+
+  sincronizarCarta(platos: Plato[]): void {
+    const porId = new Map(platos.map(p => [p.id, p]));
+    this.productos = this.productos.filter(linea => {
+      const actual = porId.get(linea.plato.id);
+      if (!actual) return false;
+      linea.plato = actual;
+      return true;
+    });
   }
 
   // Calcula el subtotal

@@ -1,25 +1,38 @@
-/* =====================================
-   CABECERA - ORIGEN
-===================================== */
 
-// Barra principal blanca
+
+// CABECERA - ORIGEN
+
+
+// Barra principal
 .barra-principal {
-  --background: #ffffff;
-  --color: #222725;
-  --min-height: 76px;
+  // Cambia según el modo claro u oscuro
+  --background: var(--color-cabecera);
+  --color: var(--color-texto);
+  --border-color: var(--color-borde);
 
-  --border-color: #e4e8e2;
+  --min-height: 76px;
 }
 
-// Marca del restaurante
+
+
+// LOGOTIPO Y NOMBRE
+
+
+// Contenedor del logotipo
 .marca-restaurante {
+  width: fit-content;
+  max-width: 100%;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
   display: flex;
   align-items: center;
   gap: 12px;
 
+  // Icono de la hoja
   ion-icon {
     font-size: 38px;
-    color: #386847;
+    color: var(--color-acento);
   }
 }
 
@@ -29,26 +42,36 @@
   flex-direction: column;
   gap: 2px;
 
+  // Nombre Origen
   strong {
     font-size: 27px;
     font-weight: 700;
-    color: #222725;
+
+    color: var(--color-texto);
     line-height: 1;
   }
 
+  // Cocina Venezolana
   span {
     font-size: 12px;
     font-weight: 400;
-    color: #68716b;
+
+    color: var(--color-texto-secundario);
   }
 }
 
-// Menú principal
+
+
+// MENÚ PRINCIPAL
+
+
 .menu-escritorio {
   gap: 10px;
 
   ion-button {
-    --color: #333a35;
+    // Color adaptable según el tema
+    --color: var(--color-texto);
+
     --padding-start: 15px;
     --padding-end: 15px;
 
@@ -58,23 +81,38 @@
   }
 }
 
-// Página activa
+// Resaltamos la página actual
 .menu-escritorio ion-button.activo {
-  --color: #386847;
+  --color: var(--color-acento);
 
   font-weight: 700;
-  border-bottom: 2px solid #386847;
+  border-bottom: 2px solid var(--color-acento);
 }
 
-// Botón de ajustes
+
+
+// BOTÓN DE AJUSTES
+
+
+// El botón activo del menú conserva su acento por mayor especificidad.
 ion-buttons > ion-button {
-  --color: #333a35;
+  --color: var(--color-texto);
 }
 
-// Menú móvil oculto en ordenador
+
+
+// MENÚ MÓVIL
+
+
+// Oculto en ordenadores
 .menu-movil {
   display: none;
 }
+
+
+
+// RESPONSIVE
+
 
 // Tablets y móviles
 @media (max-width: 900px) {
@@ -108,4 +146,11 @@ ion-buttons > ion-button {
     font-size: 18px;
   }
 
+}
+
+// Foco visible al acceder al enlace de Inicio con el teclado.
+.marca-restaurante:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 4px;
+  border-radius: 4px;
 }

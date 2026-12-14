@@ -1,12 +1,12 @@
 import { TestBed } from '@angular/core/testing';
-import { Platos } from './platos';
+import { PlatosService } from './platos';
 
 describe('Platos', () => {
-  let service: Platos;
+  let service: PlatosService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(Platos);
+    service = TestBed.inject(PlatosService);
   });
 
   it('should be created', () => {

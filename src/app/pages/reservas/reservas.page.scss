@@ -15,7 +15,7 @@
 
 h1 {
 
-  color: var(--ion-color-primary);
+  color: var(--color-texto);
 
   font-size: 32px;
 
@@ -41,7 +41,7 @@ ion-card {
 
 ion-card-title {
 
-  color: var(--ion-color-primary);
+  color: var(--color-texto);
 
   font-weight: bold;
 
@@ -54,9 +54,9 @@ ion-card-title {
 
   width: 100%;
 
-  min-height: 250px;
+  overflow: hidden;
 
-  background: var(--ion-color-light);
+  background: var(--color-campo);
 
   border-radius: 12px;
 
@@ -71,12 +71,12 @@ ion-card-title {
 }
 
 
-/* TEXTO PROVISIONAL */
-
-.imagen-restaurante p {
-
-  color: var(--ion-color-medium);
-
+.imagen-restaurante img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
 }
 
 /* CAMPOS DEL FORMULARIO */
@@ -101,4 +101,55 @@ ion-card-title {
   /* Separación respecto al último campo */
   margin-top: 10px;
 
+}
+// Descripciones e información: contraste en ambos temas.
+.contenedor-reservas > p, ion-card-content p {
+  color: var(--color-texto-secundario);
+}
+
+ion-card-content strong {
+  color: var(--color-texto);
+}
+
+// Sin fill: no hay muesca ni franja de fondo. Línea propia para MD e iOS.
+// Se conservan las etiquetas stacked y todos los enlaces ngModel del HTML.
+.campos-reserva .campo-reserva {
+  --background: transparent;
+  --color: var(--color-texto);
+  --placeholder-color: var(--color-texto-secundario);
+  --placeholder-opacity: 1;
+  --border-width: 0;
+  --border-radius: 0;
+  --highlight-height: 0;
+  --highlight-color-focused: var(--color-acento);
+  --highlight-color-invalid: var(--color-error);
+  --highlight-color-valid: var(--color-acento);
+  --padding-start: 0;
+  --padding-end: 0;
+  --padding-top: 10px;
+  --padding-bottom: 10px;
+
+  color: var(--color-texto);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--color-borde-campo);
+  border-radius: 0;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+}
+
+.campos-reserva .campo-reserva:focus-within {
+  border-bottom-color: var(--color-acento);
+  box-shadow: 0 1px 0 var(--color-acento);
+}
+
+.campos-reserva .campo-reserva.ion-invalid.ion-touched {
+  border-bottom-color: var(--color-error);
+  box-shadow: 0 1px 0 var(--color-error);
+}
+
+.campos-reserva ion-select::part(icon) {
+  color: var(--color-acento);
+  opacity: 1;
 }

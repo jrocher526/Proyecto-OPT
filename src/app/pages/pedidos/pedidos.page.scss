@@ -22,7 +22,7 @@
 }
 
 .subtitulo {
-  color: var(--ion-color-primary);
+  color: var(--color-acento);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -36,7 +36,7 @@
 }
 
 .encabezado-pedidos p {
-  color: #68716b;
+  color: var(--color-texto-secundario);
   font-size: 16px;
 }
 
@@ -51,7 +51,7 @@
 }
 
 ion-searchbar {
-  --background: #ffffff;
+  --background: var(--color-campo);
   --border-radius: 10px;
   --box-shadow: none;
 
@@ -71,13 +71,16 @@ ion-searchbar {
 }
 
 .tarjeta-carta {
+  --background: var(--color-superficie);
+  --color: var(--color-texto);
+  color: var(--color-texto);
   height: 100%;
   margin: 0;
 
-  border: 1px solid #e4e8e2;
+  border: 1px solid var(--color-borde);
   border-radius: 13px;
 
-  background: #ffffff;
+  background: var(--color-superficie);
 
   box-shadow: 0 3px 14px rgba(0, 0, 0, 0.04);
 
@@ -101,11 +104,11 @@ ion-searchbar {
   font-weight: 700;
 
   margin: 0 0 9px;
-  color: #222725;
+  color: var(--color-texto);
 }
 
 .tarjeta-carta p {
-  color: #68716b;
+  color: var(--color-texto-secundario);
   font-size: 14px;
   line-height: 1.5;
 
@@ -122,7 +125,7 @@ ion-searchbar {
 }
 
 .pie-tarjeta strong {
-  color: #386847;
+  color: var(--color-acento);
   font-size: 19px;
 }
 
@@ -132,90 +135,16 @@ ion-searchbar {
 }
 
 
-// =====================================
-// CARRITO
-// =====================================
-
-.contenedor-carrito {
-  position: sticky;
-  top: 20px;
-}
-
-.tarjeta-carrito {
-  margin: 0;
-
-  background: #ffffff;
-  border: 1px solid #e4e8e2;
-  border-radius: 14px;
-
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
-}
-
-.tarjeta-carrito ion-card-content {
-  padding: 24px;
-}
-
-.tarjeta-carrito h2 {
-  font-size: 24px;
-  font-weight: 700;
-
-  margin: 0 0 24px;
-}
-
-.carrito-vacio {
-  padding: 25px 10px;
-  text-align: center;
-
-  color: #879089;
-}
-
-.resumen-pedido {
-  border-top: 1px solid #e4e8e2;
-  padding-top: 20px;
-}
-
-.fila-precio {
-  display: flex;
-  justify-content: space-between;
-
-  margin-bottom: 15px;
-  color: #68716b;
-}
-
-.fila-precio.total {
-  border-top: 1px solid #e4e8e2;
-  padding-top: 18px;
-
-  color: #222725;
-  font-size: 19px;
-}
-
-.tarjeta-carrito ion-button {
-  margin-top: 18px;
-  --border-radius: 9px;
-
-  min-height: 48px;
-}
-
 .sin-resultados {
   text-align: center;
   padding: 30px;
-  color: #68716b;
+  color: var(--color-texto-secundario);
 }
 
 
 // =====================================
 // RESPONSIVE
 // =====================================
-
-@media (max-width: 991px) {
-
-  .contenedor-carrito {
-    position: static;
-    margin-top: 25px;
-  }
-
-}
 
 @media (max-width: 768px) {
 
@@ -242,7 +171,7 @@ ion-searchbar {
   display: block;
   margin-bottom: 16px;
 
-  color: var(--ion-color-primary);
+  color: var(--color-acento);
   font-size: 19px;
 }
 
@@ -260,7 +189,7 @@ ion-searchbar {
   align-items: center;
   gap: 12px;
 
-  border: 1px solid #e4e8e2;
+  border: 1px solid var(--color-borde);
   border-radius: 8px;
   padding: 4px;
 }
@@ -269,8 +198,8 @@ ion-searchbar {
   width: 30px;
   height: 30px;
 
-  background: #f0f3ee;
-  color: #386847;
+  background: var(--color-control);
+  color: var(--color-acento);
 
   border: 0;
   border-radius: 6px;
@@ -280,7 +209,7 @@ ion-searchbar {
 }
 
 .selector-cantidad button:hover {
-  background: #e1e9df;
+  background: var(--color-control-hover);
 }
 
 .selector-cantidad span {
@@ -303,14 +232,15 @@ ion-searchbar {
 }
 
 .campo-observaciones textarea {
+  box-sizing: border-box;
   width: 100%;
   padding: 10px;
 
-  border: 1px solid #dfe5dc;
+  border: 1px solid var(--color-borde-campo);
   border-radius: 8px;
 
-  background: #ffffff;
-  color: #222725;
+  background: var(--color-campo);
+  color: var(--color-texto);
 
   font-family: inherit;
   font-size: 13px;
@@ -319,89 +249,10 @@ ion-searchbar {
 }
 
 .campo-observaciones textarea:focus {
-  outline: 2px solid #9db6a2;
+  outline: 2px solid var(--color-acento);
   outline-offset: 1px;
 }
 
-
-/* =====================================
-   PRODUCTOS DEL CARRITO
-===================================== */
-
-.titulo-carrito {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.titulo-carrito span {
-  background: #e8f0e7;
-  color: #386847;
-
-  padding: 5px 10px;
-  border-radius: 20px;
-
-  font-weight: 700;
-}
-
-.producto-carrito {
-  padding: 16px 0;
-  border-bottom: 1px solid #e4e8e2;
-}
-
-.producto-datos strong {
-  display: block;
-  font-size: 14px;
-  margin-bottom: 5px;
-}
-
-.producto-datos p {
-  color: #68716b;
-  font-size: 12px;
-  margin: 4px 0 8px;
-
-  overflow-wrap: anywhere;
-}
-
-.producto-datos span {
-  display: block;
-  font-weight: 700;
-  color: #386847;
-}
-
-.acciones-carrito {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  gap: 8px;
-  margin-top: 12px;
-}
-
-.boton-eliminar {
-  border: 0;
-  background: transparent;
-
-  color: #b54b4b;
-  cursor: pointer;
-
-  font-size: 13px;
-}
-
-.boton-eliminar:hover {
-  text-decoration: underline;
-}
-
-/* El carrito no debe crecer más que la pantalla */
-.contenedor-carrito {
-  position: sticky;
-  top: 16px;
-}
-
-.tarjeta-carrito {
-  max-height: calc(100vh - 110px);
-  overflow-y: auto;
-}
 
 /* Evita que las tarjetas se estiren desigualmente */
 .seccion-carta ion-row {
@@ -412,12 +263,33 @@ ion-searchbar {
   margin-bottom: 16px;
 }
 
-@media (max-width: 991px) {
-  .contenedor-carrito {
-    position: static;
-  }
+// Textos y estados de los controles nativos del pedido.
+.controles-cantidad, .campo-observaciones label, .producto-datos strong {
+  color: var(--color-texto);
+}
 
-  .tarjeta-carrito {
-    max-height: none;
-  }
+.campo-observaciones textarea::placeholder {
+  color: var(--color-texto-secundario);
+  opacity: 1;
+}
+
+.selector-cantidad button:focus-visible, .boton-eliminar:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 2px;
+}
+
+.selector-cantidad button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.favorito {
+  float: right;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 26px;
+  background: var(--color-control);
+  color: var(--color-acento);
+  cursor: pointer;
 }

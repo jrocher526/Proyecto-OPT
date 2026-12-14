@@ -1,0 +1,122 @@
+
+/*
+ * ESTILOS GLOBALES - ORIGEN
+ * Cocina Venezolana
+ */
+
+
+// IMPORTACIONES DE IONIC
+
+
+// Estilos principales de Ionic
+@import "@ionic/angular/css/core.css";
+
+// Estilos básicos
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+// Utilidades de Ionic
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+// Modo oscuro activado mediante la clase ion-palette-dark
+@import "@ionic/angular/css/palettes/dark.class.css";
+
+
+
+// ESTILOS GENERALES
+
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+}
+
+// Fondo y texto del contenido de Ionic
+ion-content {
+  --background: var(--color-fondo);
+  --color: var(--color-texto);
+}
+
+// Títulos generales
+h1, h2, h3 {
+  color: var(--color-texto);
+  letter-spacing: -0.4px;
+}
+
+// Botones
+ion-button {
+  text-transform: none;
+  font-weight: 600;
+}
+
+// Tarjetas
+ion-card {
+  --background: var(--color-superficie);
+  --color: var(--color-texto);
+
+  border-radius: var(--radio-tarjeta);
+  border: 1px solid var(--color-borde);
+
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.045);
+}
+
+
+// CONTENEDOR DE LAS PÁGINAS
+
+
+.contenedor-pagina {
+  width: 100%;
+  max-width: 1400px;
+
+  margin: 0 auto;
+  padding: 24px;
+}
+
+
+// RESPONSIVE
+
+
+@media (max-width: 768px) {
+
+  .contenedor-pagina {
+    padding: 16px;
+  }
+
+}
+
+// Reglas compartidas: el tema cambia las variables, no la prioridad del selector.
+// No sobrescribir globalmente los párrafos: la portada usa texto sobre fotografía.
+ion-card-title {
+  --color: var(--color-texto);
+  color: var(--color-texto);
+}
+
+ion-card-subtitle {
+  --color: var(--color-texto-secundario);
+  color: var(--color-texto-secundario);
+}
+
+ion-item {
+  --background: var(--color-superficie);
+  --color: var(--color-texto);
+  --border-color: var(--color-borde);
+}
+
+ion-input, ion-textarea, ion-select, ion-searchbar {
+  --color: var(--color-texto);
+  --placeholder-color: var(--color-texto-secundario);
+  --placeholder-opacity: 1;
+}
+
+ion-searchbar {
+  --background: var(--color-campo);
+  --icon-color: var(--color-texto-secundario);
+  --clear-button-color: var(--color-texto-secundario);
+}

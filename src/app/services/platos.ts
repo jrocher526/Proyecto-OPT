@@ -1,4 +1,5 @@
-import { Injectable } from '@angular/core';
+import { CarritoService } from './carrito';
+import { Injectable, signal } from '@angular/core';
 
 // Importamos nuestra interfaz Plato
 import { Plato } from '../models/plato';
@@ -10,7 +11,7 @@ import { Plato } from '../models/plato';
 export class PlatosService {
 
 // Lista de platos disponibles en el restaurante
-private platos: Plato[] = [
+private readonly iniciales: Plato[] = [
 
   // AREPAS
 
@@ -296,16 +297,65 @@ private platos: Plato[] = [
 
 ];
 
-  constructor() {}
+  readonly fotos = this.iniciales.map(({ nombre, imagen }) => ({ nombre, imagen }));
+  private readonly clave = 'origen.carta.v1';
+  private readonly platos = signal<Plato[]>(this.leerCarta());
 
-  // Devuelve todos los platos del restaurante
+  constructor(private carrito: CarritoService) {}
+
+  private leerCarta(): Plato[] {
+    try {
+      const datos = JSON.parse(localStorage.getItem(this.clave) ?? 'null');
+      if (Array.isArray(datos) && datos.every(p => p && Number.isSafeInteger(p.id) &&
+          p.id > 0 && typeof p.nombre === 'string' && typeof p.descripcion === 'string' &&
+          typeof p.imagen === 'string' && typeof p.destacado === 'boolean' &&
+          Number.isFinite(p.precio) && p.precio > 0) &&
+          new Set(datos.map(p => p.id)).size === datos.length) return datos;
+    } catch {
+      // Si no se puede leer el almacenamiento, se mantiene la carta original.
+    }
+    return this.iniciales;
+  }
+
   getPlatos(): Plato[] {
-    return this.platos;
+    return this.platos();
   }
 
-  // Busca un plato utilizando su identificador
   getPlatoPorId(id: number): Plato | undefined {
-    return this.platos.find(plato => plato.id === id);
+    return this.platos().find(plato => plato.id === id);
   }
 
+  guardar(datos: Plato): void {
+    const lista = this.platos();
+    const anterior = this.getPlatoPorId(datos.id);
+    if (datos.id && !anterior) throw new Error('El plato ya no existe.');
+    if (!datos.nombre.trim() || !datos.descripcion.trim()) {
+      throw new Error('Escribe el nombre y la descripción.');
+    }
+    if (!Number.isFinite(datos.precio) || datos.precio <= 0 ||
+        Number(datos.precio.toFixed(2)) !== datos.precio) {
+      throw new Error('Introduce un precio positivo con un máximo de dos decimales.');
+    }
+    const plato = { ...datos, nombre: datos.nombre.trim(), descripcion: datos.descripcion.trim(),
+      id: anterior?.id ?? Math.max(Date.now(), ...lista.map(p => p.id + 1)) };
+    // Los nuevos destacados tienen prioridad en las tres posiciones de Inicio.
+    const nueva = !anterior || (plato.destacado && !anterior.destacado)
+      ? [plato, ...lista.filter(p => p.id !== plato.id)]
+      : lista.map(p => p.id === plato.id ? plato : p);
+    this.aplicar(nueva);
+  }
+
+  eliminar(id: number): void {
+    this.aplicar(this.platos().filter(p => p.id !== id));
+  }
+
+  private aplicar(lista: Plato[]): void {
+    try {
+      localStorage.setItem(this.clave, JSON.stringify(lista));
+    } catch {
+      throw new Error('No se pudo guardar la carta. Comprueba el espacio y los permisos del navegador.');
+    }
+    this.carrito.sincronizarCarta(lista);
+    this.platos.set(lista);
+  }
 }

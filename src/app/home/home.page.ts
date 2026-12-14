@@ -1,14 +1,13 @@
-// ==========================================
-// IMPORTACIONES DE ANGULAR
-// ==========================================
 
-import { Component } from '@angular/core';
+// IMPORTACIONES DE ANGULAR
+
+
+import { Component, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 
-// ==========================================
+
 // COMPONENTES DE IONIC
-// ==========================================
 
 import {
   IonContent,
@@ -16,28 +15,23 @@ import {
   IonRow,
   IonCol,
   IonButton,
-  IonIcon
+  IonIcon,
+  IonSkeletonText,
 } from '@ionic/angular';
 
-// ==========================================
 // COMPONENTES PERSONALIZADOS
-// ==========================================
 
 import { CabeceraComponent } from '../components/cabecera/cabecera.component';
 
 import { PlatoCardComponent } from '../components/plato-card/plato-card.component';
 
-// ==========================================
 // INTERFAZ Y SERVICIO DE PLATOS
-// ==========================================
 
 import { Plato } from '../models/plato';
 
 import { PlatosService } from '../services/platos';
 
-// ==========================================
 // ICONOS DE IONICONS
-// ==========================================
 
 import { addIcons } from 'ionicons';
 
@@ -45,12 +39,10 @@ import {
   restaurantOutline,
   calendarOutline,
   arrowForwardOutline,
-  leafOutline
+  leafOutline,
 } from 'ionicons/icons';
 
-// ==========================================
 // CONFIGURACIÓN DE HOME
-// ==========================================
 
 @Component({
   selector: 'app-home',
@@ -76,36 +68,39 @@ import {
     IonRow,
     IonCol,
     IonButton,
-    IonIcon
-  ]
+    IonIcon,
+    IonSkeletonText,
+  ],
 })
-
 export class HomePage {
-
   // Lista de platos destacados que mostraremos en Inicio
-  platosDestacados: Plato[] = [];
+  get platosDestacados(): Plato[] {
+    return this.platosService.getPlatos().filter(p => p.destacado).slice(0, 3);
+  }
 
-  // ==========================================
+  // Controla si mostramos el skeleton o el contenido real
+  cargando: boolean = true;
+
   // CONSTRUCTOR
-  // ==========================================
 
-  constructor(private platosService: PlatosService) {
-
+  constructor(private platosService: PlatosService, private cdr: ChangeDetectorRef) {
     // Registramos los iconos de la página
     addIcons({
       restaurantOutline,
       calendarOutline,
       arrowForwardOutline,
-      leafOutline
+      leafOutline,
+
     });
 
-    // Obtenemos los platos desde nuestro servicio
-    // y seleccionamos los tres primeros destacados
-    this.platosDestacados = this.platosService
-      .getPlatos()
-      .filter(plato => plato.destacado)
-      .slice(0, 3);
+    // Simulamos una carga de 2 segundos
+    setTimeout(() => {
+      // Finalizamos la carga
+      this.cargando = false;
+
+      console.log('Skeleton terminado');
+      this.cdr.detectChanges();
+    }, 2000);
 
   }
-
 }

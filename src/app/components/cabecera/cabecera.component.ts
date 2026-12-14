@@ -1,7 +1,8 @@
+import { AdministradorComponent } from '../administrador/administrador.component';
 import { Component } from '@angular/core';
 
 // Navegación de Angular
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 
 // Componentes y herramientas de Ionic
 import {
@@ -12,18 +13,20 @@ import {
   IonButton,
   IonIcon,
   IonPopover,
+  IonModal,
   IonList,
   IonItem,
   IonLabel,
   IonSelect,
-  IonSelectOption,
-  AlertController
+  IonSelectOption
 } from '@ionic/angular';
 
 // Registro de iconos
 import { addIcons } from 'ionicons';
 
+
 import {
+  shieldCheckmarkOutline,
   restaurantOutline,
   homeOutline,
   fastFoodOutline,
@@ -56,6 +59,8 @@ import {
     IonButton,
     IonIcon,
     IonPopover,
+    IonModal,
+    AdministradorComponent,
     IonList,
     IonItem,
     IonLabel,
@@ -66,16 +71,23 @@ import {
 
 export class CabeceraComponent {
 
+  // Ionic conserva las páginas: cada cabecera necesita sus propios triggers.
+  private static siguienteId = 0;
+  private readonly idCabecera = CabeceraComponent.siguienteId++;
+  readonly idMenu = 'abrir-menu-' + this.idCabecera;
+  readonly idAjustes = 'abrir-ajustes-' + this.idCabecera;
+
   // Guardamos la preferencia del modo oscuro
   modoOscuro: boolean = false;
 
   // Idioma seleccionado
   idioma: string = 'es';
 
-  constructor(private alertController: AlertController) {
+  constructor(private router: Router) {
 
     // Registramos todos los iconos
     addIcons({
+      shieldCheckmarkOutline,
       restaurantOutline,
       homeOutline,
       fastFoodOutline,
@@ -105,6 +117,23 @@ export class CabeceraComponent {
     document.documentElement.lang = this.idioma;
   }
 
+  // RouterLink lleva a Inicio; si ya estamos allí, hacemos una recarga real.
+  recargarInicio(evento: MouseEvent): void {
+    // Conservamos abrir en otra pestaña con Ctrl/Cmd, Mayús o clic central.
+    if (evento.button !== 0 || evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey) {
+      return;
+    }
+
+    if (this.router.isActive('/home', {
+      paths: 'exact',
+      queryParams: 'ignored',
+      fragment: 'ignored',
+      matrixParams: 'ignored'
+    })) {
+      evento.preventDefault();
+      window.location.reload();
+    }
+  }
   // Cambiar entre modo claro y oscuro
   cambiarTema() {
 
@@ -132,16 +161,13 @@ export class CabeceraComponent {
     document.documentElement.lang = this.idioma;
   }
 
-  // Mensaje provisional mientras construimos Perfil
-  async abrirPerfil() {
-
-    const alerta = await this.alertController.create({
-      header: 'Mi perfil',
-      message: 'Próximamente podrás acceder a tu perfil.',
-      buttons: ['Aceptar']
-    });
-
-    await alerta.present();
+  async abrirAdministrador(ajustes: IonPopover, panel: IonModal): Promise<void> {
+    await ajustes.dismiss();
+    await panel.present();
   }
 
+  async abrirPerfil(ajustes: IonPopover) {
+    await ajustes.dismiss();
+    await this.router.navigateByUrl('/perfil');
+  }
 }

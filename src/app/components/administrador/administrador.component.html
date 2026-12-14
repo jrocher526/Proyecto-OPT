@@ -1,0 +1,127 @@
+<header>
+  <div>
+    <small>ORIGEN</small>
+    <h1>Administrador</h1>
+  </div>
+  <button type="button" (click)="cerrar.emit()">{{ acceso() ? 'Salir' : 'Cerrar' }}</button>
+</header>
+<main>
+  @if (acceso() && !borrador && !pendiente) {
+    <nav class="acciones">
+      @for (t of ['Carta','Clientes','Pedidos','Reservas']; track t) {
+        <button [class.principal]="seccion === t" (click)="seccion=t; error.set('')">{{ t }}</button>
+      }
+    </nav>
+  }
+  @if (!acceso()) {
+    <form (ngSubmit)="entrar()">
+      <h2>Acceso al panel</h2>
+      <label>Contraseña
+        <input type="password" name="clave" autocomplete="current-password"
+          required [(ngModel)]="clave" (input)="error.set('')" />
+      </label>
+      @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+      <button class="principal" type="submit">Entrar</button>
+    </form>
+  } @else if (seccion !== 'Carta') {
+    <h2>{{ seccion }}</h2>
+    @if (error()) { <p role="alert">{{ error() }}</p> }
+    @for (c of perfil.clientes(); track c.id) {
+      @if (seccion === 'Clientes') {
+        <article>
+          <div><b>{{ c.datos.nombre }}</b><p>{{ c.datos.correo }} · {{ c.datos.telefono }}</p></div>
+          <button (click)="gestionar(perfil.activar.bind(perfil,c.id,!c.activo))">{{ c.activo ? 'Desactivar' : 'Activar' }}</button>
+        </article>
+      } @else if (seccion === 'Pedidos') {
+        @for (p of c.pedidos; track p.id) {
+          <article>
+            <div>
+              <b>{{ c.datos.nombre }} · {{ p.total | number:'1.2-2' }} € · {{ p.estado }}</b>
+              <p>{{ p.fecha | date:'dd/MM/yyyy HH:mm' }} · {{ p.direccion }} {{ p.telefono }}</p>
+              @for (l of p.lineas; track $index) { <p>{{ l.cantidad }} × {{ l.plato.nombre }} {{ l.observaciones }}</p> }
+              @if (c.datos.alergias) { <p>Alergias indicadas en el perfil: {{ c.datos.alergias }}</p> }
+            </div>
+            @if (p.estado !== 'Entregado') {
+              <button (click)="gestionar(perfil.gestionar.bind(perfil,c.id,p.id,'avanzar'))">Pasar a {{ estados[estados.indexOf(p.estado)+1] }}</button>
+            }
+          </article>
+        }
+      } @else {
+        @for (r of c.reservas; track r.id) {
+          <article>
+            <div>
+              <b>{{ r.nombre }} · {{ r.personas }} personas</b>
+              <p>{{ r.fecha | date:'dd/MM/yyyy' }} · {{ r.hora }} · {{ r.estado }}</p>{{ r.correo }}
+            </div>
+            @if (perfil.futura(r)) {
+              @if (r.estado === 'Pendiente') {
+                <button (click)="gestionar(perfil.gestionar.bind(perfil,c.id,r.id,'confirmar'))">Confirmar</button>
+              }
+              <button class="borrar" (click)="gestionar(perfil.gestionar.bind(perfil,c.id,r.id,'cancelar'))">Cancelar</button>
+            }
+          </article>
+        }
+      }
+    } @empty { <p>Todavía no hay clientes registrados.</p> }
+  } @else if (borrador; as plato) {
+    <form (ngSubmit)="guardar()" ngNativeValidate>
+      <h2>{{ plato.id ? 'Editar plato' : 'Añadir plato' }}</h2>
+      <label>Nombre
+        <input required maxlength="80" name="nombre" [(ngModel)]="plato.nombre" />
+      </label>
+      <label>Descripción
+        <textarea required rows="3" maxlength="400" name="descripcion" [(ngModel)]="plato.descripcion"></textarea>
+      </label>
+      <label>Precio (€)
+        <input required name="precio" type="number" inputmode="decimal" min="0.01" step="0.01"
+          [(ngModel)]="plato.precio" />
+      </label>
+      <div class="foto">
+        <img [src]="plato.imagen" alt="Vista previa del plato" />
+        <label>Fotografía
+          <select name="imagen" [(ngModel)]="plato.imagen">
+            <option value="assets/platos/principal.jpg">Foto de la casa</option>
+            @for (foto of carta.fotos; track foto.imagen) {
+              <option [value]="foto.imagen">{{ foto.nombre }}</option>
+            }
+          </select>
+        </label>
+      </div>
+      <label class="marca"><input type="checkbox" name="destacado" [(ngModel)]="plato.destacado" /> Destacar en Inicio</label>
+      @if (error()) { <p role="alert" class="error">{{ error() }}</p> }
+      <div class="acciones">
+        <button type="button" (click)="cancelar()">Cancelar</button>
+        <button class="principal" type="submit">Guardar plato</button>
+      </div>
+    </form>
+  } @else if (pendiente; as plato) {
+    <section>
+      <h2>¿Eliminar «{{ plato.nombre }}»?</h2>
+      <p>Se quitará de la carta, de Inicio y de los carritos de esta sesión. Esta acción no se puede deshacer.</p>
+      @if (error()) { <p role="alert" class="error">{{ error() }}</p> }
+      <div class="acciones">
+        <button (click)="cancelar()">Cancelar</button>
+        <button class="borrar" (click)="eliminar()">Sí, eliminar</button>
+      </div>
+    </section>
+  } @else {
+    <div class="acciones">
+      <h2>Carta · {{ carta.getPlatos().length }}</h2>
+      <button class="principal" (click)="editar()">Añadir plato</button>
+    </div>
+    <input type="search" aria-label="Buscar plato" placeholder="Buscar plato" [(ngModel)]="busqueda" />
+    @if (aviso) { <p role="status">{{ aviso }}</p> }
+    @for (p of resultados; track p.id) {
+      <article>
+        <img [src]="p.imagen" alt="" loading="lazy" />
+        <div><strong>{{ p.nombre }}</strong><br />
+          <small>{{ p.precio | number:'1.2-2' }} € {{ p.destacado ? ' · Destacado' : '' }}</small>
+        </div>
+        <div class="acciones">
+          <button [attr.aria-label]="'Editar ' + p.nombre" (click)="editar(p)">Editar</button>
+          <button class="borrar" [attr.aria-label]="'Eliminar ' + p.nombre" (click)="cancelar(); pendiente = p">Eliminar</button>
+        </div>
+      </article>
+    } @empty { <p>{{ busqueda ? 'No hay coincidencias.' : 'La carta está vacía.' }}</p> }
+  }
+</main>

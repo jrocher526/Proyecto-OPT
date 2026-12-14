@@ -1,92 +1,137 @@
+
 /*
- * App Global CSS
- * ----------------------------------------------------------------------------
- * Put style rules here that you want to apply globally. These styles are for
- * the entire app and not just one component. Additionally, this file can be
- * used as an entry point to import other CSS/Sass files to be included in the
- * output CSS.
- * For more information on global stylesheets, visit the documentation:
- * https://ionicframework.com/docs/layout/global-stylesheets
+ * ESTILOS GLOBALES - ORIGEN
+ * Cocina Venezolana
  */
 
-/* Core CSS required for Ionic components to work properly */
+
+// IMPORTACIONES DE IONIC
+
+
+// Estilos principales de Ionic
 @import "@ionic/angular/css/core.css";
 
-/* Basic CSS for apps built with Ionic */
+// Estilos básicos
 @import "@ionic/angular/css/normalize.css";
 @import "@ionic/angular/css/structure.css";
 @import "@ionic/angular/css/typography.css";
 @import "@ionic/angular/css/display.css";
 
-/* Optional CSS utils that can be commented out */
+// Utilidades de Ionic
 @import "@ionic/angular/css/padding.css";
 @import "@ionic/angular/css/float-elements.css";
 @import "@ionic/angular/css/text-alignment.css";
 @import "@ionic/angular/css/text-transformation.css";
 @import "@ionic/angular/css/flex-utils.css";
 
-/**
- * Ionic Dark Mode
- * -----------------------------------------------------
- * For more info, please see:
- * https://ionicframework.com/docs/theming/dark-mode
- */
+// Modo oscuro activado mediante la clase ion-palette-dark
+@import "@ionic/angular/css/palettes/dark.class.css";
 
-/* @import "@ionic/angular/css/palettes/dark.always.css"; */
-/* @import "@ionic/angular/css/palettes/dark.class.css"; */
 
-/* Desactivamos el modo oscuro automatico */
-// @import '@ionic/angular/css/palettes/dark.system.css'; 
 
-/* Preparamos el modo oscuro para activarlo manualmente */
-@import '@ionic/angular/css/palettes/dark.class.css';
+// ESTILOS GENERALES
 
-/* =====================================
-   IDENTIDAD VISUAL - ORIGEN
-===================================== */
+
+@font-face {
+  font-family: 'Roboto';
+  src: url('./assets/fonts/roboto-latin-wght-normal.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --ion-font-family: 'Roboto', Arial, sans-serif;
+}
+
+body, button, input, select, textarea {
+  font-family: var(--ion-font-family);
+}
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-fondo);
   color: var(--color-texto);
 }
 
-/* Fondo de las páginas */
+// Fondo y texto del contenido de Ionic
 ion-content {
   --background: var(--color-fondo);
+  --color: var(--color-texto);
 }
 
-/* Títulos */
+// Títulos generales
 h1, h2, h3 {
   color: var(--color-texto);
   letter-spacing: -0.4px;
 }
 
-/* Botones */
+// Botones
 ion-button {
   text-transform: none;
   font-weight: 600;
 }
 
-/* Tarjetas */
+// Tarjetas
 ion-card {
+  --background: var(--color-superficie);
+  --color: var(--color-texto);
+
   border-radius: var(--radio-tarjeta);
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.045);
   border: 1px solid var(--color-borde);
+
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.045);
 }
 
-/* Contenedor reutilizable */
+
+// CONTENEDOR DE LAS PÁGINAS
+
+
 .contenedor-pagina {
   width: 100%;
   max-width: 1400px;
+
   margin: 0 auto;
   padding: 24px;
 }
 
-/* Adaptación a móviles */
+
+// RESPONSIVE
+
+
 @media (max-width: 768px) {
 
   .contenedor-pagina {
     padding: 16px;
   }
 
+}
+
+// Reglas compartidas: el tema cambia las variables, no la prioridad del selector.
+// No sobrescribir globalmente los párrafos: la portada usa texto sobre fotografía.
+ion-card-title {
+  --color: var(--color-texto);
+  color: var(--color-texto);
+}
+
+ion-card-subtitle {
+  --color: var(--color-texto-secundario);
+  color: var(--color-texto-secundario);
+}
+
+ion-item {
+  --background: var(--color-superficie);
+  --color: var(--color-texto);
+  --border-color: var(--color-borde);
+}
+
+ion-input, ion-textarea, ion-select, ion-searchbar {
+  --color: var(--color-texto);
+  --placeholder-color: var(--color-texto-secundario);
+  --placeholder-opacity: 1;
+}
+
+ion-searchbar {
+  --background: var(--color-campo);
+  --icon-color: var(--color-texto-secundario);
+  --clear-button-color: var(--color-texto-secundario);
 }

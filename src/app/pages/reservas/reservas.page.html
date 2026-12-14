@@ -27,7 +27,7 @@
                 <ion-input
                   label="Nombre completo"
                   label-placement="stacked"
-                  fill="outline"
+                  class="campo-reserva"
                   placeholder="Tu nombre y apellidos"
                   name="nombre"
                   [(ngModel)]="nombre"
@@ -38,7 +38,7 @@
                 <ion-input
                   label="Correo electrónico"
                   label-placement="stacked"
-                  fill="outline"
+                  class="campo-reserva"
                   type="email"
                   placeholder="ejemplo@correo.com"
                   name="correo"
@@ -50,7 +50,7 @@
                 <ion-input
                   label="Fecha"
                   label-placement="stacked"
-                  fill="outline"
+                  class="campo-reserva"
                   type="date"
                   name="fecha"
                   [(ngModel)]="fecha"
@@ -61,7 +61,7 @@
                 <ion-input
                   label="Hora"
                   label-placement="stacked"
-                  fill="outline"
+                  class="campo-reserva"
                   type="time"
                   name="hora"
                   [(ngModel)]="hora"
@@ -73,7 +73,7 @@
                 <ion-select
                   label="Número de personas"
                   label-placement="stacked"
-                  fill="outline"
+                  class="campo-reserva"
                   placeholder="Selecciona el número de personas"
                   name="personas"
                   [(ngModel)]="personas"
@@ -112,7 +112,7 @@
                   *ngIf="personas === 'mas'"
                   label="¿Cuántas personas asistirán?"
                   label-placement="stacked"
-                  fill="outline"
+                  class="campo-reserva"
                   type="number"
                   min="7"
                   step="1"
@@ -123,8 +123,9 @@
                 </ion-input>
 
                 <!-- BOTÓN DE RESERVA -->
-                <ion-button expand="block" color="primary">
-                  Reservar mesa
+                @if (aviso) { <p role="status">{{ aviso }}</p> }
+                <ion-button expand="block" color="primary" (click)="reservar()">
+                  {{ perfil.usuario() ? 'Reservar mesa' : 'Iniciar sesión para reservar' }}
                 </ion-button>
               </div>
             </ion-card-content>
@@ -135,7 +136,7 @@
         <ion-col size="12" size-lg="6">
           <!-- ESPACIO PARA LA FOTOGRAFÍA -->
           <div class="imagen-restaurante">
-            <p>Fotografía del restaurante</p>
+            <img src="assets/reservas/rooftop-caracas.png" alt="Ilustración de una terraza en Caracas al atardecer, con vistas al Ávila y una mesa de comida venezolana" width="1536" height="1024" loading="lazy" decoding="async" />
           </div>
 
           <!-- INFORMACIÓN DEL RESTAURANTE -->

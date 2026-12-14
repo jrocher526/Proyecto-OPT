@@ -1,0 +1,134 @@
+<app-cabecera></app-cabecera>
+<ion-content>
+  <main>
+    @if (perfil.usuario(); as c) {
+      <header>
+        @if (c.datos.foto) { <img [src]="c.datos.foto" alt="Foto de perfil"> }
+        @else { <span class="avatar">{{ c.datos.nombre[0] }}</span> }
+        <div><small>MI PERFIL · {{ perfil.puntos() }} PUNTOS</small>
+          <h1>{{ c.datos.nombre }}</h1>{{ c.datos.correo }}
+        </div>
+        <button (click)="mensaje.set(''); perfil.salir()">Cerrar sesión</button>
+      </header>
+      @if (c.avisos.length) {
+        <details><summary>Avisos ({{ c.avisos.length }})</summary>
+          @for (aviso of c.avisos; track $index) { <p>{{ aviso }}</p> }
+          <button (click)="ejecutar(perfil.limpiar.bind(perfil))">Marcar como leídos</button>
+        </details>
+      }
+      <nav aria-label="Mi perfil">
+        @for (t of tabs; track t) {
+          <button [attr.aria-pressed]="tab === t" (click)="abrir(t)">{{ t }}</button>
+        }
+      </nav>
+      <section>
+        <h2>{{ tab }}</h2>
+        @switch (tab) {
+          @case ('Favoritos') {
+            @for (p of perfil.favoritos(); track p.id) {
+              <article>
+                <img [src]="p.imagen" alt=""><div><b>{{ p.nombre }}</b><p>{{ p.precio | number:'1.2-2' }} €</p></div>
+                <button class="principal" (click)="carrito.agregarPlato(p,1,''); mensaje.set('Añadido al carrito.')">Añadir al carrito</button>
+                <button (click)="ejecutar(perfil.favorito.bind(perfil,p.id))">Quitar</button>
+              </article>
+            } @empty { <p>Marca el corazón de un plato en la carta para guardarlo aquí.</p> }
+            <a routerLink="/pedidos">Ver carta y carrito ({{ carrito.getCantidadTotal() }})</a>
+          }
+          @case ('Pedidos') {
+            @for (p of c.pedidos; track p.id) {
+              <details>
+                <summary>{{ p.fecha | date:'dd/MM/yyyy HH:mm' }} · {{ p.estado }} · {{ p.total | number:'1.2-2' }} €</summary>
+                @for (l of p.lineas; track $index) {
+                  <p>{{ l.cantidad }} × {{ l.plato.nombre }} · {{ l.cantidad*l.plato.precio | number:'1.2-2' }} € {{ l.observaciones }}</p>
+                }
+                @if (p.descuento) { <p>Club Origen −5 €</p> }
+                <button (click)="ejecutar(perfil.repetir.bind(perfil,p), 'Platos añadidos al carrito con los precios actuales.')">Volver a pedir</button>
+              </details>
+            } @empty { <p>Aquí verás el estado y los detalles de tus pedidos.</p> }
+            <a routerLink="/pedidos">Ver carta y carrito ({{ carrito.getCantidadTotal() }})</a>
+          }
+          @case ('Reservas') {
+            @for (proxima of [true,false]; track proxima) {
+              <h3>{{ proxima ? 'Próximas' : 'Historial' }}</h3>
+              @for (r of c.reservas; track r.id) {
+                @if (perfil.futura(r) === proxima) {
+                  <article>
+                    <div><b>{{ r.fecha | date:'dd/MM/yyyy' }} · {{ r.hora }}</b><p>{{ r.personas }} comensales · {{ r.estado }}</p></div>
+                    @if (proxima) {
+                      <button (click)="editar(r)">Modificar</button>
+                      <button (click)="cancelar(r.id)">Cancelar reserva</button>
+                    }
+                  </article>
+                  @if (edicion; as e) {
+                    @if (e.id === r.id && proxima) {
+                      <form ngNativeValidate (ngSubmit)="actualizar()">
+                        <label>Fecha<input type="date" name="fecha" [min]="hoy()" required [(ngModel)]="e.fecha"></label>
+                        <label>Hora · 13:00–16:00 o 20:00–23:30<input type="time" name="hora" required [(ngModel)]="e.hora"></label>
+                        <label>Personas<input type="number" min="1" name="personas" required [(ngModel)]="e.personas"></label>
+                        <button class="principal">Guardar cambios</button>
+                        <button type="button" (click)="edicion=undefined">Descartar</button>
+                      </form>
+                    }
+                  }
+                }
+              }
+            }
+            <a routerLink="/reservas">Reservar mesa</a>
+          }
+          @case ('Club Origen') {
+            <h3>{{ perfil.acumulados() >= 500 ? 'Oro' : perfil.acumulados() >= 200 ? 'Plata' : 'Bronce' }} · {{ perfil.puntos() }} puntos disponibles</h3>
+            <progress aria-label="Progreso para el descuento" max="100" [value]="perfil.puntos()"></progress>
+            <p>{{ perfil.puntos() >= 100 ? 'Ya puedes descontar 5 € en el carrito.' : 'Te faltan '+(100-perfil.puntos())+' puntos para descontar 5 €.' }}</p>
+            <p>Sumas un punto por cada euro completo de un pedido entregado. Canjea 100 puntos por pedido a partir de 5 €.</p>
+            <p>Has acumulado {{ perfil.acumulados() }} puntos. Plata desde 200 y Oro desde 500.</p>
+            @if (perfil.cumple(c)) { <button class="principal" (click)="ejecutar(perfil.regalo.bind(perfil),'¡Feliz cumpleaños!')">Recibir 50 puntos de cumpleaños</button> }
+            @else { <p>Guarda tu fecha de nacimiento para recibir 50 puntos el día de tu cumpleaños.</p> }
+          }
+          @case ('Mis datos') {
+            <form ngNativeValidate (ngSubmit)="guardar()">
+              @if (foto()) { <img [src]="foto()" alt="Vista previa"><button type="button" (click)="foto.set('')">Quitar foto</button> }
+              <label>Foto · hasta 400 kB<input type="file" accept="image/png,image/jpeg,image/webp" (change)="seleccionar($event)"></label>
+              <label>Nombre y apellidos<input name="nombre" required [(ngModel)]="datos.nombre"></label>
+              <label>Correo<input type="email" name="correo" required [(ngModel)]="datos.correo"></label>
+              <label>Teléfono<input type="tel" name="telefono" [(ngModel)]="datos.telefono"></label>
+              <label>Dirección de entrega<input name="direccion" [(ngModel)]="datos.direccion"></label>
+              <label>Fecha de nacimiento<input type="date" name="fecha" [max]="hoy()" [(ngModel)]="datos.nacimiento"></label>
+              <button class="principal">Guardar datos</button>
+            </form>
+          }
+          @case ('Preferencias') {
+            <form ngNativeValidate (ngSubmit)="guardar()">
+              <label>Alergias e intolerancias<input name="alergias" [(ngModel)]="datos.alergias"></label>
+              <label>Preferencias gastronómicas<input name="gustos" [(ngModel)]="datos.preferencias"></label>
+              <label><input type="checkbox" name="avisos" [(ngModel)]="datos.notificaciones"> Avisos de pedidos y reservas en mi perfil</label>
+              <button class="principal">Guardar preferencias</button>
+            </form>
+            <h3>Cambiar contraseña</h3>
+            <form ngNativeValidate (ngSubmit)="cambiarClave()">
+              <label>Contraseña actual<input type="password" autocomplete="current-password" name="actual" required [(ngModel)]="clave"></label>
+              <label>Nueva contraseña · mínimo 8 caracteres<input type="password" autocomplete="new-password" name="nueva" required minlength="8" [(ngModel)]="nueva"></label>
+              <button [disabled]="ocupado()">Cambiar contraseña</button>
+            </form>
+          }
+        }
+      </section>
+    } @else {
+      <section class="entrada">
+        <small>ORIGEN · MI PERFIL</small>
+        <h1>{{ registro ? 'Crear cuenta' : 'Iniciar sesión' }}</h1>
+        <p>Guarda tus platos favoritos y consulta tus pedidos y reservas.</p>
+        <form ngNativeValidate (ngSubmit)="acceder()">
+          @if (registro) { <label>Nombre y apellidos<input name="nombre" autocomplete="name" required [(ngModel)]="nombre"></label> }
+          <label>Correo<input type="email" name="correo" autocomplete="username" required [(ngModel)]="correo"></label>
+          <label>Contraseña {{ registro ? '· mínimo 8 caracteres' : '' }}
+            <input type="password" name="clave" [autocomplete]="registro ? 'new-password' : 'current-password'" required minlength="8" [(ngModel)]="clave">
+          </label>
+          <button class="principal" [disabled]="ocupado()">{{ ocupado() ? 'Un momento…' : registro ? 'Crear cuenta' : 'Entrar' }}</button>
+          <button type="button" [disabled]="ocupado()" (click)="registro=!registro; clave=''; mensaje.set('')">{{ registro ? 'Ya tengo cuenta' : 'Crear una cuenta' }}</button>
+        </form>
+        <p>Demo local. Usa datos de prueba. Las cuentas solo existen en este navegador.</p>
+      </section>
+    }
+    @if (mensaje()) { <p class="mensaje" role="status">{{ mensaje() }}</p> }
+  </main>
+</ion-content>

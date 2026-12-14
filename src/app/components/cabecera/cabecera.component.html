@@ -7,7 +7,7 @@
     <!-- LOGOTIPO Y NOMBRE -->
     <ion-title>
 
-      <div class="marca-restaurante">
+      <a class="marca-restaurante" routerLink="/home" (click)="recargarInicio($event)" aria-label="Origen, ir a Inicio">
 
         <ion-icon name="leaf-outline"></ion-icon>
 
@@ -19,7 +19,7 @@
 
         </div>
 
-      </div>
+      </a>
 
     </ion-title>
 
@@ -66,7 +66,7 @@
     <ion-buttons slot="end" class="menu-movil">
 
       <ion-button
-        id="abrir-menu"
+        [id]="idMenu"
         aria-label="Abrir navegación">
 
         <ion-icon
@@ -83,7 +83,7 @@
     <ion-buttons slot="end">
 
       <ion-button
-        id="abrir-ajustes"
+        [id]="idAjustes"
         aria-label="Abrir ajustes">
 
         <ion-icon
@@ -102,8 +102,9 @@
 
 <!-- MENÚ DE NAVEGACIÓN MÓVIL -->
 <ion-popover
-  trigger="abrir-menu"
+  [trigger]="idMenu"
   [dismissOnSelect]="true">
+  
 
   <ng-template>
 
@@ -145,9 +146,11 @@
 
 <!-- MENÚ DE AJUSTES -->
 <ion-popover
-  trigger="abrir-ajustes"
+  #ajustes
+  [trigger]="idAjustes"
   side="bottom"
-  alignment="end">
+  alignment="end"
+  [showBackdrop]="false">
 
   <ng-template>
 
@@ -198,10 +201,15 @@
       </ion-item>
 
 
+      <ion-item button (click)="abrirAdministrador(ajustes, panelAdmin)">
+        <ion-icon slot="start" name="shield-checkmark-outline"></ion-icon>
+        <ion-label>Administrador</ion-label>
+      </ion-item>
+
       <!-- PERFIL -->
       <ion-item
         button
-        (click)="abrirPerfil()">
+        (click)="abrirPerfil(ajustes)">
 
         <ion-icon
           slot="start"
@@ -217,3 +225,9 @@
   </ng-template>
 
 </ion-popover>
+<!-- El contenido se destruye al cerrar, incluida la sesión local. -->
+<ion-modal #panelAdmin aria-label="Administrador" [backdropDismiss]="false">
+  <ng-template>
+    <app-administrador (cerrar)="panelAdmin.dismiss()"></app-administrador>
+  </ng-template>
+</ion-modal>

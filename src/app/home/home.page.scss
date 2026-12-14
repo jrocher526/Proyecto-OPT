@@ -1,18 +1,18 @@
-/* ====================================
-   INICIO - ORIGEN
-==================================== */
+
+/*INICIO - ORIGEN*/
 
 
-/* SECCIÓN PRINCIPAL */
+/*SECCIÓN PRINCIPAL*/
+
 .hero {
 
-  // Imagen de fondo
+  // Imagen principal con degradado oscuro
   background-image:
     linear-gradient(
       90deg,
       rgba(20, 25, 20, 0.88) 0%,
-      rgba(20, 25, 20, 0.58) 38%,
-      rgba(20, 25, 20, 0.05) 80%
+      rgba(20, 25, 20, 0.76) 38%,
+      rgba(20, 25, 20, 0.70) 80%
     ),
     url('/assets/platos/principal.jpg');
 
@@ -26,10 +26,11 @@
 }
 
 
-/* Contenedor del texto */
+/* Contenedor del texto principal */
 .hero-contenido {
   width: 100%;
   max-width: 1400px;
+
   margin: 0 auto;
   padding: 70px 40px;
 }
@@ -39,6 +40,7 @@
 .hero-texto {
   max-width: 570px;
 
+  // Siempre blanco porque está sobre una fotografía
   color: #ffffff;
 }
 
@@ -52,6 +54,7 @@
   letter-spacing: 4px;
 
   color: #dce8d8;
+
   margin-bottom: 20px;
 }
 
@@ -62,6 +65,7 @@
   font-weight: 700;
   line-height: 1.08;
 
+  // Siempre blanco en ambos modos
   color: #ffffff;
 
   margin: 0 0 25px;
@@ -73,13 +77,16 @@
 .hero p {
   font-size: 20px;
   line-height: 1.6;
+
+  // Siempre claro sobre la imagen
   color: #f0f0f0;
 
   margin-bottom: 30px;
 }
 
 
-/* Botones */
+/*BOTONES PRINCIPALES*/
+
 .hero-botones {
   display: flex;
   gap: 15px;
@@ -96,15 +103,24 @@
 }
 
 
-/* ====================================
-   CARACTERÍSTICAS
-==================================== */
+/* Botón de reservas sobre la fotografía */
+.hero-botones .boton-reserva {
+  --color: #ffffff;
+  --border-color: #ffffff;
+  --background: transparent;
+  --background-hover: rgba(255, 255, 255, 0.12);
+}
+
+
+/*CARACTERÍSTICAS*/
 
 .caracteristicas {
   padding: 30px 0;
 
-  background: #ffffff;
-  border-bottom: 1px solid #e4e8e2;
+  // Cambia según el tema elegido
+  background: var(--color-superficie);
+
+  border-bottom: 1px solid var(--color-borde);
 }
 
 .caracteristica {
@@ -116,36 +132,49 @@
   padding: 15px;
 }
 
+
+/* Iconos */
 .caracteristica ion-icon {
   font-size: 35px;
-  color: var(--ion-color-primary);
+
+  color: var(--color-acento);
+
   flex-shrink: 0;
 }
 
+
+/* Título de cada característica */
 .caracteristica h3 {
   font-size: 17px;
   font-weight: 700;
 
+  color: var(--color-texto);
+
   margin: 0 0 5px;
 }
 
+
+/* Descripción de cada característica */
 .caracteristica p {
   font-size: 14px;
-  color: #68716b;
+
+  color: var(--color-texto-secundario);
 
   margin: 0;
 }
 
 
-/* ====================================
-   FAVORITOS DE LA CASA
-==================================== */
+/*FAVORITOS DE LA CASA*/
 
 .seccion-favoritos {
   padding: 55px 0 70px;
-  background: #f7f8f5;
+
+  // Fondo adaptable a claro y oscuro
+  background: var(--color-fondo);
 }
 
+
+/* Cabecera de favoritos */
 .encabezado-seccion {
   display: flex;
   align-items: end;
@@ -155,25 +184,34 @@
   margin-bottom: 25px;
 }
 
+
+/* Texto pequeño superior */
 .subtitulo-seccion {
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 2px;
 
-  color: var(--ion-color-primary);
+  color: var(--color-acento);
 }
 
+
+/* Título de favoritos */
 .encabezado-seccion h2 {
   margin: 10px 0 0;
 
   font-size: 32px;
   font-weight: 700;
+
+  color: var(--color-texto);
 }
 
 
-/* ====================================
-   RESPONSIVE
-==================================== */
+// El enlace comparte el acento accesible de cada tema.
+.encabezado-seccion ion-button {
+  --color: var(--color-acento);
+}
+
+/*RESPONSIVE*/
 
 @media (max-width: 768px) {
 
@@ -185,7 +223,7 @@
     background-image:
       linear-gradient(
         rgba(20, 25, 20, 0.78),
-        rgba(20, 25, 20, 0.55)
+        rgba(20, 25, 20, 0.70)
       ),
       url('/assets/platos/principal.jpg');
   }
@@ -210,5 +248,53 @@
   .encabezado-seccion h2 {
     font-size: 27px;
   }
+
+  /*SKELETON - ORIGEN*/
+
+// Espacio general de carga
+.skeleton-inicio {
+  padding-bottom: 50px;
+}
+
+// Esqueleto de la presentación
+.skeleton-hero {
+  min-height: 430px;
+  padding: 80px max(24px, calc((100% - 1300px) / 2));
+
+  background: var(--color-superficie);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+}
+
+// Contenedor de los favoritos
+.skeleton-favoritos {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 50px 24px;
+}
+
+// Tarjeta provisional
+.skeleton-tarjeta {
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: 14px;
+
+  padding: 15px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+// Color del skeleton adaptado al tema
+ion-skeleton-text {
+  --background: var(--color-borde);
+  --background-rgb: 130, 140, 135;
+
+  border-radius: 6px;
+}
 
 }

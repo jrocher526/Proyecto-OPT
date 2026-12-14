@@ -62,6 +62,11 @@
                     <ion-card-content>
 
                       <!-- INFORMACIÓN -->
+                      <button class="favorito" (click)="favorito(plato.id)"
+                        [attr.aria-label]="'Favorito: '+plato.nombre"
+                        [attr.aria-pressed]="perfil.usuario()?.favoritos?.includes(plato.id) ?? false">
+                        {{ perfil.usuario()?.favoritos?.includes(plato.id) ? '♥' : '♡' }}
+                      </button>
                       <h3>{{ plato.nombre }}</h3>
 
                       <p>{{ plato.descripcion }}</p>
@@ -85,7 +90,7 @@
                           </button>
 
                           <span>
-                            {{ cantidades[plato.id] }}
+                            {{ cantidades[plato.id] ?? 1 }}
                           </span>
 
                           <button
@@ -270,13 +275,16 @@
 
                   </div>
 
+                  @if (perfil.puntos() >= 100 && carritoService.getTotal() >= 5) {
+                    <label><input type="checkbox" [(ngModel)]="canjear"> Usar 100 puntos (−5 €)</label>
+                  }
                   <div class="fila-precio total">
 
                     <strong>Total</strong>
 
                     <strong>
                       {{
-                        carritoService.getTotal()
+                        carritoService.getTotal() - (descuento ? 5 : 0)
                         | number:'1.2-2'
                       }} €
                     </strong>
@@ -285,13 +293,18 @@
 
                 </div>
 
+                @if (aviso) { <p role="status">{{ aviso }}</p> }
+                @if (perfil.usuario(); as c) {
+                  <p>{{ c.datos.direccion || 'Recogida en el local' }}</p>
+                }
                 <!-- FINALIZAR PEDIDO -->
                 <ion-button
                   expand="block"
                   color="primary"
+                  (click)="pedir()"
                   [disabled]="carritoService.getProductos().length === 0">
 
-                  Realizar pedido
+                  {{ perfil.usuario() ? 'Realizar pedido' : 'Iniciar sesión para pedir' }}
 
                 </ion-button>
 

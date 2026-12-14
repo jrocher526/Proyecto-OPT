@@ -1,0 +1,51 @@
+main {
+  max-width: 920px;
+  margin: auto;
+  padding: clamp(14px, 4vw, 36px);
+  color: var(--color-texto);
+  overflow-wrap: anywhere;
+}
+header, nav, article { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+header, section, main > details {
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  padding: clamp(16px, 4vw, 28px);
+  border-radius: var(--radio-tarjeta);
+}
+header div, article div { flex: 1 1 145px; }
+h1, h2, p { margin: 6px 0; }
+h1 { font-size: 26px; }
+h2 { font-size: 22px; }
+p { line-height: 1.5; color: var(--color-texto-secundario); }
+small, a, summary { color: var(--color-acento); font-weight: 600; }
+small { letter-spacing: .1em; }
+a { display: inline-block; margin-top: 20px; }
+nav { margin: 18px 0; gap: 6px; }
+nav button { flex: 1 0 auto; }
+img, .avatar { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; }
+.avatar { display: grid; place-items: center; font-size: 32px; text-transform: uppercase; }
+article img { border-radius: 12px; }
+article, details { padding: 14px 0; border-bottom: 1px solid var(--color-borde); }
+summary, button { cursor: pointer; }
+.entrada { max-width: 460px; margin: 4vh auto 0; }
+form { display: grid; gap: 16px; margin: 20px 0; }
+label { min-width: 0; font-weight: 500; }
+input, button {
+  font: inherit;
+  color: inherit;
+  background: var(--color-campo);
+  border: 1px solid var(--color-borde-campo);
+  border-radius: 10px;
+  padding: 10px 14px;
+  min-height: 44px;
+}
+input:not([type=checkbox]) { display: block; width: 100%; margin-top: 6px; }
+input[type=checkbox] { vertical-align: middle; width: 20px; }
+button { border: none; background: var(--color-control); color: var(--color-acento); font-weight: 600; }
+button:hover { filter: brightness(.94); }
+.principal, [aria-pressed=true], .avatar, .mensaje {
+  background: var(--ion-color-primary);
+  color: var(--ion-color-primary-contrast);
+}
+progress { width: 100%; accent-color: var(--color-acento); }
+.mensaje { position: sticky; bottom: 12px; padding: 12px 18px; border-radius: 12px; }

@@ -1,5 +1,7 @@
 
-import { Component } from '@angular/core';
+import { Router } from '@angular/router';
+import { PerfilService } from '../../services/perfil';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -29,7 +31,7 @@ import { CarritoService } from '../../services/carrito';
   selector: 'app-pedidos',
   standalone: true,
   templateUrl: './pedidos.page.html',
-  styleUrls: ['./pedidos.page.scss'],
+  styleUrls: ['./pedidos.page.scss', './carrito.scss'],
 
   imports: [
     CommonModule,
@@ -47,8 +49,43 @@ import { CarritoService } from '../../services/carrito';
 })
 export class PedidosPage {
 
+  readonly perfil = inject(PerfilService);
+  private router = inject(Router);
+  canjear = false;
+  aviso = '';
+
+  ionViewWillEnter() {
+    this.canjear = false;
+    this.aviso = '';
+  }
+
+  get descuento() {
+    return this.canjear && this.perfil.puntos() >= 100 && this.carritoService.getTotal() >= 5;
+  }
+
+  favorito(id: number) {
+    if (!this.perfil.usuario()) {
+      this.router.navigate(['/perfil'], {queryParams: {volver: 'pedidos', favorito: id}});
+      return;
+    }
+    try { this.perfil.favorito(id); }
+    catch (e) { alert((e as Error).message); }
+  }
+
+  pedir() {
+    if (!this.perfil.usuario()) {
+      this.router.navigateByUrl('/perfil?volver=pedidos');
+      return;
+    }
+    try {
+      this.perfil.pedir(this.descuento);
+      this.canjear = false;
+      this.aviso = 'Pedido registrado. Consulta su estado en Mi perfil.';
+    } catch (e) { this.aviso = (e as Error).message; }
+  }
+
   // Lista completa de platos
-  platos: Plato[] = [];
+  get platos(): Plato[] { return this.platosService.getPlatos(); }
 
   // Texto del buscador
   busqueda: string = '';
@@ -66,8 +103,7 @@ export class PedidosPage {
     public carritoService: CarritoService
   ) {
 
-    // Cargamos los platos
-    this.platos = this.platosService.getPlatos();
+
 
     // Cada plato comienza con cantidad 1
     for (const plato of this.platos) {
@@ -98,6 +134,7 @@ export class PedidosPage {
   // Añade el plato seleccionado al carrito
   agregarAlCarrito(plato: Plato): void {
 
+    this.aviso = '';
     const cantidad = this.cantidades[plato.id] || 1;
     const nota = this.observaciones[plato.id] || '';
 
